@@ -35,6 +35,27 @@ The scripts read `FSQCA_data.csv` from the working directory.
 
 The code for Figures B1-B4 and the recipe maps is in the same file (sections I.6 and I.7).
 
+## Run order (Chapter 4, regression)
+
+The Chapter 4 scripts read their source files from a data folder in the working directory; the file names are given at the top of each script. Heteroskedasticity-robust (HC1) standard errors are used throughout.
+
+1. Script 1 is run first in a new R session.
+2. Scripts 2-5, 7-10 and 12-14 are then run in the same session. Script 2 must be run before Scripts 3 and 4.
+3. Script 6 is self-contained and is run in a separate, new session.
+4. Script 11 is run after Script 6.
+
+| Script | Thesis tables and figures |
+|---|---|
+| `Paper3_Script1_Primary_Specification.R` | Tables 4.4-4.6 |
+| `Paper3_Script2_Cross_Effects_TablesC1_C2.R` | Tables C1, C2 |
+| `Paper3_Script3_Predicted_Margins_Figures4.2_4.3.R` | Figures 4.2, 4.3 |
+| `Paper3_Script4_Pairwise_Comparisons_Tables4.7_C9.R` | Tables 4.7, C9 |
+| `Paper3_Script5_Robustness_Diagnostics_TableC7.R` | Table C7; Section 4.4.5 |
+| `Paper3_Script6_Robustness_Specification_TablesC3_C6.R` | Tables C3-C6 |
+| `Paper3_Script7` to `Script14` | Table C8; Section 4.4.5 |
+
+The scripts are reproduced in `Thesis_Analysis_Scripts_Essay3_011226.pdf`; the console output is in `Paper3_R_Console_Output_291126.pdf`.
+
 ## Software
 
 R 4.5.3 (QCA package 3.25 for fsQCA; tidyverse and related packages for the regression analysis) and Microsoft Excel (literature review workbook).
